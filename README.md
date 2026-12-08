@@ -23,15 +23,11 @@
 
 <table>
 <tr>
-<td width="50%"><img src="docs/preview-mobile.jpg" alt="手机构图：编辑区在上、预览在下"></td>
-<td width="50%" valign="top">
-
-**手机构图**：编辑区在上、预览在下，预览是一个独立的滚动窗口。新建推文后会自动滚到它。
-
-**配色与字体**：IBM Plex Sans / Plex Mono 自托管，蓝灰外框 + 白色工作台，强调色只出现在选中态和焦点。
-
-**导出**不是截图，而是用 Canvas 按同一套尺寸（`icons.js` 里的 `CARD`）重画的，所以导出图里中英混排、换行、折角都和屏幕上一致。
-
+<td width="46%"><img src="docs/preview-mobile.jpg" alt="手机构图：编辑区在上、预览在下"></td>
+<td width="54%" valign="top">
+<p><strong>手机构图</strong>：编辑区在上、预览在下，预览是一个独立的滚动窗口；新建推文后会自动滚到它。</p>
+<p><strong>配色与字体</strong>：IBM Plex Sans / Plex Mono 自托管，蓝灰外框 + 白色工作台，强调色只出现在选中态和焦点上。</p>
+<p><strong>导出</strong>不是截图，而是用 Canvas 按同一套尺寸（<code>icons.js</code> 里的 <code>CARD</code>）重画的，所以导出图里的换行、中英混排和折角都和屏幕上一致。</p>
 </td>
 </tr>
 </table>
@@ -53,13 +49,13 @@ python -m http.server 8000
 
 然后打开 `http://localhost:3000`（或 `:8000`）。
 
-> ⚠️ **不要直接双击 `index.html`**。那样编辑和预览都正常，但浏览器会把 `file://` 下的本地图片当作跨域，画布被污染，**导出会被拒绝**（界面会提示）。这是浏览器安全策略，用 http 打开就行，GitHub Pages 本身就是 http。
+> **不要直接双击 `index.html`**。那样编辑和预览都正常，但浏览器会把 `file://` 下的本地图片当作跨域，画布被污染，**导出会被拒绝**（界面会提示）。这是浏览器安全策略，用 http 打开就行，GitHub Pages 本身就是 http。
 
 ### 部署到你自己的 Pages
 
 Fork 或 clone 本仓库 → Settings → Pages → Source 选 `main` / `/ (root)` → 保存，几十秒后即可访问。
 
-没有构建步骤、没有后端、没有 CDN 依赖：整个站就是几个静态文件 + 自带字体，断网也能用。
+没有构建步骤、没有后端，也不发任何外部请求——字体和图标都在仓库里，不走 CDN。
 
 ---
 
