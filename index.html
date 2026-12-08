@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="edit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FruLink 推文编辑台</title>
+<meta name="description" content="FruLink post workbench — compose Blue Archive style SNS posts, preview them, export them as PNG.">
+<meta name="theme-color" content="#e9eff7">
+<link rel="icon" href="assets/icons/official.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__left">
+    <span class="brand">FruLink</span>
+    <span class="brand__rule" aria-hidden="true"></span>
+    <span class="brand__scope" data-i18n="app.scope">推文编辑台</span>
+  </div>
+
+  <div class="topbar__right">
+    <div class="seg" id="modeSwitch" role="group" data-i18n-aria="mode.group">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      <button type="button" class="seg__btn is-on" data-mode="edit" aria-pressed="true"><span data-i18n="mode.edit">编辑</span></button>
+      <button type="button" class="seg__btn" data-mode="view" aria-pressed="false"><span data-i18n="mode.view">观赏</span></button>
+    </div>
+
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" class="lang__btn is-on" data-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+
+    <div class="exportbar" id="exportTop" hidden>
+      <span class="exportbar__scope" id="exportScopeTop"></span>
+      <button type="button" class="btn btn--primary" data-act="export-one"><span data-i18n="export.one">导出图片</span></button>
+      <button type="button" class="btn btn--ghost" data-act="export-all"><span data-i18n="export.all">导出全部</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="workbench" id="workbench">
+
+  <section class="pane pane--editor" id="editorPane" aria-labelledby="editorTitle">
+    <div class="pane__inner">
+      <h1 class="pane__title" id="editorTitle" data-i18n="editor.title">推文编辑</h1>
+      <p class="pane__sub" id="editorSub"></p>
+      <div id="editorBody"></div>
+    </div>
+  </section>
+
+  <section class="pane pane--preview" id="previewPane" aria-labelledby="previewTitle">
+    <div class="previewbar">
+      <div class="previewbar__left">
+        <h2 id="previewTitle" data-i18n="preview.title">预览</h2>
+        <span class="previewbar__count" id="previewCount"></span>
+      </div>
+      <div class="exportbar exportbar--inline" id="exportInline" hidden>
+        <span class="exportbar__scope" id="exportScopeInline"></span>
+        <button type="button" class="btn btn--primary" data-act="export-one"><span data-i18n="export.one">导出图片</span></button>
+        <button type="button" class="btn btn--ghost" data-act="export-all"><span data-i18n="export.all">导出全部</span></button>
+      </div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="exporter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
